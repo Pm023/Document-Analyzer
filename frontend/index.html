@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Document Analyzer</title>
+    <meta name="description" content="A production-level document analyzer powered by Gemini AI.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Markdown Parser (marked.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <main class="app-container">
+        
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-file-waveform"></i>
+                <h1>DocAnalyzer <span>AI</span></h1>
+            </div>
+            <div class="header-actions">
+                <button id="settingsBtn" class="icon-btn" title="Settings"><i class="fa-solid fa-gear"></i></button>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- Left Panel: Upload & Document Info -->
+            <section class="panel upload-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-file-import"></i> Upload Document</h2>
+                </div>
+                
+                <div class="upload-zone" id="uploadZone">
+                    <input type="file" id="fileInput" accept=".pdf,.txt,.md,.csv" hidden>
+                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                    <p>Drag & Drop your file here</p>
+                    <span class="upload-hint">Supported: PDF, TXT, MD, CSV</span>
+                    <button class="primary-btn" onclick="document.getElementById('fileInput').click()">Browse Files</button>
+                </div>
+
+                <div id="fileInfo" class="file-info hidden">
+                    <div class="file-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                    <div class="file-details">
+                        <span id="fileName" class="file-name">document.pdf</span>
+                        <div class="upload-progress-container">
+                            <div id="uploadProgress" class="upload-progress-bar"></div>
+                        </div>
+                        <span id="uploadStatus" class="upload-status">Ready</span>
+                    </div>
+                    <button id="removeFileBtn" class="icon-btn danger"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="quick-actions hidden" id="quickActions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="action-btn" data-action="Summarize this document in 3 paragraphs, outlining key points and action items.">
+                            <i class="fa-solid fa-bolt"></i> Summarize
+                        </button>
+                        <button class="action-btn" data-action="Extract the main entities, concepts, and technical terms from this document.">
+                            <i class="fa-solid fa-list"></i> Extract Entities
+                        </button>
+                        <button class="action-btn" data-action="Find any potential issues, risks, or critical warnings mentioned in the document.">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Identify Risks
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Chat/Analysis -->
+            <section class="panel chat-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-regular fa-comments"></i> Analysis & Chat</h2>
+                </div>
+                
+                <div class="chat-history" id="chatHistory">
+                    <div class="message system-message">
+                        <div class="message-avatar"><i class="fa-solid fa-robot"></i></div>
+                        <div class="message-content">
+                            <p>Hello! Upload a document and let's get started. I can analyze, summarize, and answer any questions about it using Gemini AI.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="input-wrapper">
+                        <textarea id="promptInput" placeholder="Ask a question about the document..." rows="1" disabled></textarea>
+                        <button id="sendBtn" class="send-btn" disabled>
+                            <i class="fa-regular fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-key"></i> Configuration</h2>
+                <button id="closeModalBtn" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="apiKeyInput">Gemini API Key</label>
+                    <input type="password" id="apiKeyInput" placeholder="AIzaSy...">
+                    <small>Your key is stored locally in your browser and never sent anywhere except your local API.</small>
+                </div>
+                <button id="saveSettingsBtn" class="primary-btn w-full">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
